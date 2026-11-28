@@ -17,7 +17,7 @@ export const DEFAULT_SITE = 'https://vtec-teacher-day.web.app';
 const SIZE = { width: 1200, height: 630 };
 
 export function describeWishes(count) {
-  return `Đã có ${count.toLocaleString('vi-VN')} lời chúc gửi tới thầy cô. Cùng viết lời chúc nhân Ngày Nhà giáo Việt Nam 20/11.`;
+  return `Đã có ${count.toLocaleString('vi-VN')} lời chúc gửi tới thầy cô nhân Ngày Nhà giáo Việt Nam 20/11. Cảm ơn các bạn!`;
 }
 
 export async function countWishes({ fetchImpl = fetch } = {}) {

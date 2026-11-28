@@ -11,6 +11,8 @@ const props = defineProps({
   mineId: { type: [String, Number], default: null },
   toneById: { type: Object, required: true },
   preferredCampus: { type: String, default: "" },
+  // False once wishing has closed: the board is read-only.
+  canCompose: { type: Boolean, default: true },
 });
 const emit = defineEmits(["close", "compose"]);
 
@@ -152,7 +154,7 @@ onMounted(() => closeButton.value?.focus());
                     </div>
                   </div>
                   <span class="count">{{ col.count }}</span>
-                  <button type="button" class="add" :aria-label="`Viết lời chúc cho ${col.name}`" @click="emit('compose', col.name)">
+                  <button v-if="canCompose" type="button" class="add" :aria-label="`Viết lời chúc cho ${col.name}`" @click="emit('compose', col.name)">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#231B42" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                   </button>
                 </div>
@@ -189,12 +191,12 @@ onMounted(() => closeButton.value?.focus());
         </template>
         <template v-else>
           <p class="empty-title">Chưa có lời chúc nào</p>
-          <p class="empty-text">Hãy là người đầu tiên treo lời chúc lên cây.</p>
+          <p v-if="canCompose" class="empty-text">Hãy là người đầu tiên treo lời chúc lên cây.</p>
         </template>
       </div>
     </div>
 
-    <button type="button" class="pill-button press compose-fab" @click="emit('compose', null)">
+    <button v-if="canCompose" type="button" class="pill-button press compose-fab" @click="emit('compose', null)">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231B42" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
       Viết lời chúc
     </button>

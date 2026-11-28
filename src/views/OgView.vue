@@ -26,7 +26,7 @@ const numberSize = number.length <= 3 ? 176 : number.length <= 5 ? 132 : 104;
 
 // The screenshot script waits for this flag, so the image never shows fallback fonts.
 onMounted(async () => {
-  const text = "Ngày Nhà giáo Việt Nam lời chúc đã gửi tới thầy cô VTEC xin chúc mừng Viết";
+  const text = "Ngày Nhà giáo Việt Nam lời chúc đã gửi tới thầy cô VTEC xin chúc mừng Lời Cảm ơn các bạn!";
   await Promise.all([
     document.fonts.load('900 80px "Horizon"', "0123456789/."),
     document.fonts.load('800 28px "Be Vietnam Pro"', text),
@@ -58,11 +58,12 @@ onMounted(async () => {
         <span class="total-number" :style="{ fontSize: numberSize + 'px' }">{{ number }}</span>
         <span class="total-label">lời chúc đã gửi tới thầy cô</span>
       </p>
-      <p v-else class="headline">Gửi lời chúc<br />tới thầy cô</p>
+      <p v-else class="headline">Lời chúc gửi<br />tới thầy cô</p>
 
+      <!-- Wishing has closed, so the old "Viết lời chúc" button became a thank-you. -->
       <span class="compose">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#231B42" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
-        Viết lời chúc
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#231B42" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.4 4.3 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" /></svg>
+        Cảm ơn các bạn!
       </span>
     </div>
   </div>

@@ -12,7 +12,7 @@ import WishComposer from "../components/tree/WishComposer.vue";
 import { addWish, readAllWishes } from "../components/Control.vue";
 import { buildSampleWishes } from "../lib/sampleWishes.js";
 import { TAG_SPOTS } from "../lib/tree.js";
-import { ACCENT, MINE_COLOR, PALETTE, boardTeachers, clean, filterWishes, groupWishesByTeacher } from "../lib/wishes.js";
+import { ACCENT, MINE_COLOR, PALETTE, WISHING_OPEN, boardTeachers, clean, filterWishes, groupWishesByTeacher } from "../lib/wishes.js";
 import { suggestCampus } from "../lib/campus.js";
 
 const route = useRoute();
@@ -117,6 +117,7 @@ function openBoard(focusSearch = false) {
 }
 
 function openComposer(teacherName = null) {
+  if (!WISHING_OPEN) return;
   composeFor.value = teacherName;
   sendError.value = "";
   openId.value = null;
@@ -153,7 +154,7 @@ function onKeydown(event) {
 </script>
 
 <template>
-  <div class="tree-home" :style="{ '--accent': ACCENT }">
+  <div class="tree-home" :class="{ closed: !WISHING_OPEN }" :style="{ '--accent': ACCENT }">
     <TreeScene
       :wishes="wishes"
       :mine-id="mineId"
@@ -196,12 +197,21 @@ function onKeydown(event) {
 
     <div class="bottom">
       <p v-if="loadError" class="status">Chưa tải được lời chúc. Hãy thử tải lại trang.</p>
-      <p v-else-if="!loading && wishes.length === 0" class="status">Cây đang chờ lời chúc đầu tiên.</p>
+      <p v-else-if="WISHING_OPEN && !loading && wishes.length === 0" class="status">Cây đang chờ lời chúc đầu tiên.</p>
       <p v-else-if="demo" class="status">Chế độ xem thử: lời chúc mẫu, không lưu lại.</p>
-      <button type="button" class="compose press" @click="openComposer()">
+      <button v-if="WISHING_OPEN" type="button" class="compose press" @click="openComposer()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231B42" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
         Viết lời chúc
       </button>
+      <div v-else class="thanks" role="status">
+        <span class="thanks-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#231B42" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.7 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.4 4.3 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z" /></svg>
+        </span>
+        <span class="thanks-text">
+          <strong class="thanks-title">Cảm ơn các bạn đã gửi lời chúc tới thầy cô!</strong>
+          <span class="thanks-body">Cây lời chúc 20/11 đã ngừng nhận lời chúc mới. Các bạn vẫn có thể đọc lại mọi lời chúc trên cây.</span>
+        </span>
+      </div>
     </div>
 
     <WishBoard
@@ -215,6 +225,7 @@ function onKeydown(event) {
       :filtered="filtered"
       :mine-id="mineId"
       :tone-by-id="toneById"
+      :can-compose="WISHING_OPEN"
       @close="boardOpen = false"
       @compose="openComposer"
     />
@@ -466,6 +477,48 @@ button {
   transform: translateY(1px);
 }
 
+.thanks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: 520px;
+  padding: 14px 24px 14px 14px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 28px;
+  box-shadow: 0 10px 24px rgba(35, 27, 66, 0.14);
+}
+
+.thanks-icon {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  border-radius: 9999px;
+}
+
+.thanks-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.thanks-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.thanks-body {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #3F3858;
+}
+
 @media (max-width: 600px) {
   .tree-home {
     min-height: 560px;
@@ -530,6 +583,11 @@ button {
     height: 48px;
   }
 
+  /* The thank-you card is taller than the compose button, so the buttons sit above it. */
+  .closed .side-menu {
+    bottom: 176px;
+  }
+
   .bottom {
     bottom: 20px;
     width: calc(100% - 32px);
@@ -544,6 +602,26 @@ button {
     min-height: 54px;
     padding: 0 28px;
     font-size: 17px;
+  }
+
+  .thanks {
+    width: 100%;
+    gap: 12px;
+    padding: 12px 18px 12px 12px;
+    border-radius: 22px;
+  }
+
+  .thanks-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .thanks-title {
+    font-size: 15px;
+  }
+
+  .thanks-body {
+    font-size: 13px;
   }
 }
 

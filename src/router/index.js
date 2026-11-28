@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
+import { WISHING_OPEN } from "../lib/wishes.js";
 
 const routes = [
   {
@@ -12,6 +13,7 @@ const routes = [
     path: "/wish/:invite",
     name: "wish",
     component: () => import("../views/WishView.vue"), // Lazy loaded
+    beforeEnter: () => WISHING_OPEN || "/", // wishing has closed, so old invite links land on the tree
   },
   {
     path: "/teacher/:teacher",

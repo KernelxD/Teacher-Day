@@ -1,5 +1,6 @@
 <script setup>
 import { useRoute } from "vue-router";
+import { WISHING_OPEN } from "./lib/wishes.js";
 
 const route = useRoute();
 </script>
@@ -12,7 +13,7 @@ const route = useRoute();
           Home
         </RouterLink>
       </li>
-      <li class="nav-link">
+      <li v-if="WISHING_OPEN" class="nav-link">
         <RouterLink to="/wish/vtec">
           Wish
         </RouterLink>

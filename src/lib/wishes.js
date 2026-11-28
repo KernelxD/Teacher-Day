@@ -4,6 +4,10 @@ import { PINNED_RECIPIENTS } from "./recipientGroups.js";
 
 export const ACCENT = "#F5A43A";
 
+// Teacher's Day is over: the tree and board stay readable, but nobody can write a new wish.
+// Set to true to reopen the composer and the /wish/:invite form.
+export const WISHING_OPEN = false;
+
 // Tag colors on the tree, and softer versions of the same colors for avatars.
 export const PALETTE = ["#4FC8D8", "#6FA3EA", "#F2766A", "#F59A4A", "#F5C84C", "#F3E27A", "#A8DC7A", "#6CC49A"];
 export const SOFT = ["#CDEFF3", "#D9E5FB", "#FCD9D5", "#FDE3C9", "#FCEFC4", "#FAF4CC", "#E2F4D2", "#D3F0E2"];
